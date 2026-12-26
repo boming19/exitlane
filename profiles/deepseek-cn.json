@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "name": "deepseek-cn",
+  "description": "Keep DeepSeek chat on the domestic direct link while a Tailscale exit node handles everything else.",
+  "exitNode": "",
+  "bypassCidrs": [
+    "61.164.0.0/16",
+    "61.170.0.0/16",
+    "183.131.0.0/16",
+    "116.205.0.0/16"
+  ],
+  "hostsPin": {
+    "api.deepseek.com": ["61.170.82.99", "183.131.191.171"],
+    "www.deepseek.com": ["61.170.82.99"]
+  },
+  "resolveDomains": ["api.deepseek.com", "chat.deepseek.com"],
+  "tailscale": {
+    "acceptDns": true,
+    "exitNodeAllowLanAccess": true
+  },
+  "probes": [
+    { "label": "DeepSeek API (chat)", "url": "https://api.deepseek.com/", "mustReach": true, "timeoutSec": 8 },
+    { "label": "DeepSeek Chat", "url": "https://chat.deepseek.com/", "mustReach": false, "timeoutSec": 8 },
+    { "label": "Google (via tunnel)", "url": "https://www.google.com/", "mustReach": false, "timeoutSec": 12 }
+  ]
+}

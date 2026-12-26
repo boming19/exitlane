@@ -1,0 +1,14 @@
+# logs / local state
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# PowerShell build / test output
+TestResults/
+*.testresult.xml
+
+# editors
+.vscode/
+.idea/
+*.swp
